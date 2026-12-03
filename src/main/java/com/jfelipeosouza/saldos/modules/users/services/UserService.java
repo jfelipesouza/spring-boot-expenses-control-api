@@ -1,0 +1,79 @@
+package com.jfelipeosouza.saldos.modules.users.services;
+
+import java.nio.charset.StandardCharsets;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.jfelipeosouza.saldos.errors.BadRequestException;
+import com.jfelipeosouza.saldos.errors.ConflictException;
+import com.jfelipeosouza.saldos.modules.expenses.models.ExpenseRecurrenceModel;
+import com.jfelipeosouza.saldos.modules.expenses.models.ExpensesModel;
+import com.jfelipeosouza.saldos.modules.expenses.repository.ExpenseRecurrenceRepository;
+import com.jfelipeosouza.saldos.modules.expenses.repository.ExpensesRepository;
+import com.jfelipeosouza.saldos.modules.users.models.UserModel;
+import com.jfelipeosouza.saldos.modules.users.out.UsersDTO;
+import com.jfelipeosouza.saldos.modules.users.repository.UserRepository;
+
+@Service
+public class UserService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final CurrentUserService currentUserService;
+    private final ExpensesRepository expensesRepository;
+    private final ExpenseRecurrenceRepository recurrenceRepository;
+
+    public UserService(
+        UserRepository userRepository,
+        PasswordEncoder passwordEncoder,
+        CurrentUserService currentUserService,
+        ExpensesRepository expensesRepository,
+        ExpenseRecurrenceRepository recurrenceRepository
+    ) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.currentUserService = currentUserService;
+        this.expensesRepository = expensesRepository;
+        this.recurrenceRepository = recurrenceRepository;
+    }
+
+    @Transactional
+    public void createUser(String email, String password) {
+        if (userRepository.existsByEmail(email)) {
+            throw new ConflictException("A user with this email already exists");
+        }
+        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new BadRequestException("password must be at most 72 UTF-8 bytes");
+        }
+        UserModel user = new UserModel(email, passwordEncoder.encode(password));
+        userRepository.save(user);
+    }
+
+    public UsersDTO getCurrentUser() {
+        UserModel user = currentUserService.requireCurrentUser();
+        return new UsersDTO(user.getId(), user.getEmail());
+    }
+
+    @Transactional
+    public void deleteCurrentUser() {
+        UserModel user = currentUserService.requireCurrentUser();
+        for (ExpensesModel expense : expensesRepository.findAllByUser_Id(user.getId())) {
+            expense.setUser(null);
+            expense.setName("Deleted account expense");
+            expense.setDescription("Anonymized after account deletion");
+        }
+        for (ExpenseRecurrenceModel recurrence : recurrenceRepository.findAllByUser_Id(user.getId())) {
+            recurrence.setUser(null);
+            recurrence.setName("Deleted account recurrence");
+            recurrence.setDescription("Anonymized after account deletion");
+            recurrence.setActive(false);
+            recurrence.setFinished(true);
+        }
+        expensesRepository.flush();
+        recurrenceRepository.flush();
+        userRepository.delete(user);
+    }
+
+}

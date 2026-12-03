@@ -1,0 +1,61 @@
+
+package com.jfelipeosouza.saldos.modules.users.in;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+
+import com.jfelipeosouza.saldos.modules.users.out.Response;
+import com.jfelipeosouza.saldos.modules.users.out.UsersDTO;
+import com.jfelipeosouza.saldos.modules.users.services.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@RestController
+@RequestMapping("/users")
+@Tag(name = "Users")
+public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping
+    @Operation(summary = "Register a user")
+    public ResponseEntity<Response<String>> createUser(
+        @Valid @RequestBody CreateUserRequest request
+    ) {
+        userService.createUser(
+            request.email(),
+            request.password()
+        );
+        Response<String> response = new Response<>("201", "User created successfully", null);
+        return ResponseEntity.status(201).body(response);
+    }
+
+    @GetMapping("/me")
+    @Operation(summary = "Get the authenticated user's profile")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<Response<UsersDTO>> getCurrentUser() {
+        UsersDTO user = userService.getCurrentUser();
+        Response<UsersDTO> response = new Response<>("200", "Success", user);
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/me")
+    @Operation(summary = "Delete the authenticated user's account and anonymize its expense history")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<Response<Void>> deleteCurrentUser() {
+        userService.deleteCurrentUser();
+        return ResponseEntity.ok(new Response<>("200", "Account deleted", null));
+    }
+}
