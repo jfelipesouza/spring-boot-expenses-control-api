@@ -9,13 +9,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jfelipeosouza.saldos.dto.Response;
 import com.jfelipeosouza.saldos.modules.expenses.enums.RecurrenceType;
 import com.jfelipeosouza.saldos.modules.expenses.out.ExpensePeriodReport;
 import com.jfelipeosouza.saldos.modules.expenses.out.ExpenseStatusReport;
 import com.jfelipeosouza.saldos.modules.expenses.out.ExpenseSummaryReport;
 import com.jfelipeosouza.saldos.modules.expenses.out.RecurringExpenseReport;
 import com.jfelipeosouza.saldos.modules.expenses.services.ExpenseReportService;
-import com.jfelipeosouza.saldos.modules.users.out.Response;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

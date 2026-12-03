@@ -1,4 +1,4 @@
-package com.jfelipeosouza.saldos.modules.users.out;
+package com.jfelipeosouza.saldos.dto;
 
 public record Response<T>(
   String code,

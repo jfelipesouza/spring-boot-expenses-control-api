@@ -1,4 +1,4 @@
-package com.jfelipeosouza.saldos.modules.users.services;
+package com.jfelipeosouza.saldos.modules.authentication.service;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -16,8 +16,8 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.jfelipeosouza.saldos.modules.authentication.out.TokenResponse;
 import com.jfelipeosouza.saldos.modules.users.models.UserModel;
-import com.jfelipeosouza.saldos.modules.users.out.TokenResponse;
 import com.jfelipeosouza.saldos.modules.users.repository.UserRepository;
 
 @Service
@@ -71,7 +71,6 @@ public class AuthService {
             .subject(user.getId().toString())
             .issuedAt(issuedAt)
             .expiresAt(expiresAt)
-            .claim("email", user.getEmail())
             .build();
         String token = jwtEncoder.encode(
             JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims)

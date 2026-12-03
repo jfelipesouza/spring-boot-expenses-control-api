@@ -1,7 +1,7 @@
 package com.jfelipeosouza.saldos.modules.expenses.out;
 
-import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.jfelipeosouza.saldos.modules.expenses.enums.ExpenseStatus;
@@ -16,7 +16,7 @@ public record ExpenseResponse(
     ExpenseStatus status,
     UUID recurrenceId,
     Integer recurrenceOccurrence,
-    Instant createdAt,
-    Instant updatedAt
+    LocalDateTime createdAt,
+    LocalDateTime updatedAt
 ) {
 }

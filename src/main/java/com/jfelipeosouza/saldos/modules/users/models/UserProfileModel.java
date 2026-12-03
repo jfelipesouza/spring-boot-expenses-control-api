@@ -1,7 +1,8 @@
 package com.jfelipeosouza.saldos.modules.users.models;
 
 import java.time.LocalDate;
-import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -37,15 +38,34 @@ public class UserProfileModel {
     @Column(nullable = false, length = 250)
     private String name;
 
+    @Column (nullable = false,length = 250)
+    private String occupation;
+
+    @Column (nullable = true,length = 250)
+    private String salary;
+
+    @Column(nullable = false)
+    private String gender;
+
+    @Column(nullable = false)
+    private List<String> sourcesOfIncome;
+
+    @Column (nullable = false)
+    private List<String> redactionValues;
+
+    @Column(nullable = false)
+    private String currency;
+
+    
     private LocalDate birthday;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
-    private Instant createdAt;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
-    private Instant updatedAt;
+    private LocalDateTime updatedAt;
 
     public UserProfileModel(UserModel user, String name, LocalDate birthday) {
         this.user = user;

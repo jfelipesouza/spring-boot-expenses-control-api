@@ -1,6 +1,4 @@
-package com.jfelipeosouza.saldos.modules.users.in;
-
-import jakarta.validation.Valid;
+package com.jfelipeosouza.saldos.modules.authentication.in;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -8,12 +6,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.jfelipeosouza.saldos.modules.users.out.Response;
-import com.jfelipeosouza.saldos.modules.users.out.TokenResponse;
-import com.jfelipeosouza.saldos.modules.users.services.AuthService;
+import com.jfelipeosouza.saldos.dto.Response;
+import com.jfelipeosouza.saldos.modules.authentication.out.TokenResponse;
+import com.jfelipeosouza.saldos.modules.authentication.service.AuthService;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/auth")
@@ -26,7 +26,7 @@ public class AuthController {
     }
 
     @PostMapping("/token")
-    @Operation(summary = "Issue a short-lived JWT access token")
+    @Operation(summary = "Cria um token de acesso para o usuário autenticado", description = "Autentica o usuário com email e senha, retornando um token JWT válido por 15 minutos.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Bearer access token"),
         @ApiResponse(responseCode = "400", description = "Invalid request"),
@@ -34,6 +34,6 @@ public class AuthController {
     })
     public ResponseEntity<Response<TokenResponse>> createToken(@Valid @RequestBody LoginRequest request) {
         TokenResponse token = authService.authenticate(request.email(), request.password());
-        return ResponseEntity.ok(new Response<>("200", "Authentication successful", token));
+        return ResponseEntity.ok(new Response<>("200", "Autenticação bem-sucedida", token));
     }
 }

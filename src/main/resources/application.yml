@@ -18,7 +18,7 @@ spring:
 
 security:
   jwt:
-    expiration: PT15M
+    expiration: PT1H
 
 expenses:
   generation:

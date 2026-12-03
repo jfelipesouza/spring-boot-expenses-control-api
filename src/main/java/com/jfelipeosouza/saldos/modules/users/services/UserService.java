@@ -42,7 +42,7 @@ public class UserService {
     @Transactional
     public void createUser(String email, String password) {
         if (userRepository.existsByEmail(email)) {
-            throw new ConflictException("A user with this email already exists");
+            throw new ConflictException("Email is not valid for this operation");
         }
         if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new BadRequestException("password must be at most 72 UTF-8 bytes");
@@ -53,7 +53,7 @@ public class UserService {
 
     public UsersDTO getCurrentUser() {
         UserModel user = currentUserService.requireCurrentUser();
-        return new UsersDTO(user.getId(), user.getEmail());
+        return new UsersDTO(user.getId(), user.getEmail(), user.getPassword());
     }
 
     @Transactional

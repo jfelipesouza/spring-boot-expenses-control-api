@@ -3,8 +3,6 @@ package com.jfelipeosouza.saldos.modules.expenses.in;
 import java.util.List;
 import java.util.UUID;
 
-import jakarta.validation.Valid;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,14 +15,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jfelipeosouza.saldos.dto.Response;
 import com.jfelipeosouza.saldos.modules.expenses.out.RecurrenceResponse;
 import com.jfelipeosouza.saldos.modules.expenses.services.ExpenseRecurrenceService;
-import com.jfelipeosouza.saldos.modules.users.out.Response;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/expenses/recurrences")

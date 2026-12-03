@@ -4,7 +4,8 @@ import java.util.UUID;
 
 public record UsersDTO(
   UUID userId,
-  String email
+  String email,
+  String password
 
 ) {
   
