@@ -14,6 +14,8 @@ import com.jfelipeosouza.saldos.modules.expenses.repository.ExpenseRecurrenceRep
 import com.jfelipeosouza.saldos.modules.expenses.repository.ExpensesRepository;
 import com.jfelipeosouza.saldos.modules.users.models.UserModel;
 import com.jfelipeosouza.saldos.modules.users.out.UsersDTO;
+import com.jfelipeosouza.saldos.modules.incomes.models.IncomeSourceModel;
+import com.jfelipeosouza.saldos.modules.incomes.repository.IncomeSourceRepository;
 import com.jfelipeosouza.saldos.modules.users.repository.UserRepository;
 
 @Service
@@ -24,19 +26,22 @@ public class UserService {
     private final CurrentUserService currentUserService;
     private final ExpensesRepository expensesRepository;
     private final ExpenseRecurrenceRepository recurrenceRepository;
+    private final IncomeSourceRepository incomeSourceRepository;
 
     public UserService(
         UserRepository userRepository,
         PasswordEncoder passwordEncoder,
         CurrentUserService currentUserService,
         ExpensesRepository expensesRepository,
-        ExpenseRecurrenceRepository recurrenceRepository
+        ExpenseRecurrenceRepository recurrenceRepository,
+        IncomeSourceRepository incomeSourceRepository
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.currentUserService = currentUserService;
         this.expensesRepository = expensesRepository;
         this.recurrenceRepository = recurrenceRepository;
+        this.incomeSourceRepository = incomeSourceRepository;
     }
 
     @Transactional
@@ -53,7 +58,7 @@ public class UserService {
 
     public UsersDTO getCurrentUser() {
         UserModel user = currentUserService.requireCurrentUser();
-        return new UsersDTO(user.getId(), user.getEmail(), user.getPassword());
+        return new UsersDTO(user.getId(), user.getEmail());
     }
 
     @Transactional
@@ -71,8 +76,14 @@ public class UserService {
             recurrence.setActive(false);
             recurrence.setFinished(true);
         }
+        for (IncomeSourceModel source : incomeSourceRepository.findAllByUser_Id(user.getId())) {
+            source.setUser(null);
+            source.setName("Deleted account income source");
+            source.setActive(false);
+        }
         expensesRepository.flush();
         recurrenceRepository.flush();
+        incomeSourceRepository.flush();
         userRepository.delete(user);
     }
 

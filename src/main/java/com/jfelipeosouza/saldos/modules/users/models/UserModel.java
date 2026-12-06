@@ -9,6 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import com.jfelipeosouza.saldos.modules.expenses.models.ExpenseRecurrenceModel;
 import com.jfelipeosouza.saldos.modules.expenses.models.ExpensesModel;
+import com.jfelipeosouza.saldos.modules.incomes.models.IncomeSourceModel;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -55,6 +56,9 @@ public class UserModel {
 
     @OneToMany(mappedBy = "user")
     private List<ExpenseRecurrenceModel> recurrences;
+
+    @OneToMany(mappedBy = "user")
+    private List<IncomeSourceModel> incomeSources;
 
     public UserModel(String email, String password) {
         this.email = email;

@@ -2,7 +2,6 @@ package com.jfelipeosouza.saldos.modules.users.models;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -38,23 +37,14 @@ public class UserProfileModel {
     @Column(nullable = false, length = 250)
     private String name;
 
-    @Column (nullable = false,length = 250)
+    @Column(length = 250)
     private String occupation;
 
-    @Column (nullable = true,length = 250)
-    private String salary;
-
-    @Column(nullable = false)
+    @Column(length = 50)
     private String gender;
 
-    @Column(nullable = false)
-    private List<String> sourcesOfIncome;
-
-    @Column (nullable = false)
-    private List<String> redactionValues;
-
-    @Column(nullable = false)
-    private String currency;
+    @Column(nullable = false, length = 3)
+    private String currency = "BRL";
 
     
     private LocalDate birthday;
@@ -67,9 +57,19 @@ public class UserProfileModel {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    public UserProfileModel(UserModel user, String name, LocalDate birthday) {
+    public UserProfileModel(
+        UserModel user,
+        String name,
+        String occupation,
+        String gender,
+        String currency,
+        LocalDate birthday
+    ) {
         this.user = user;
         this.name = name;
+        this.occupation = occupation;
+        this.gender = gender;
+        this.currency = currency == null ? "BRL" : currency;
         this.birthday = birthday;
     }
 }

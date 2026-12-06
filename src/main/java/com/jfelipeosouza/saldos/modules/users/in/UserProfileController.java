@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jfelipeosouza.saldos.dto.Response;
+import com.jfelipeosouza.saldos.modules.users.in.requests.CreateProfileRequest;
+import com.jfelipeosouza.saldos.modules.users.in.requests.UpdateProfileRequest;
 import com.jfelipeosouza.saldos.modules.users.out.UserProfileDTO;
 import com.jfelipeosouza.saldos.modules.users.services.UserProfileService;
 
@@ -35,7 +37,7 @@ public class UserProfileController {
     public ResponseEntity<Response<UserProfileDTO>> createProfile(
         @Valid @RequestBody CreateProfileRequest request
     ) {
-        UserProfileDTO profile = userProfileService.createCurrentProfile(request.name(), request.birthday());
+        UserProfileDTO profile = userProfileService.createCurrentProfile(request);
         return ResponseEntity.status(201)
             .body(new Response<>("201", "Profile created successfully", profile));
     }

@@ -14,7 +14,9 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
 
 security:
   jwt:
@@ -23,3 +25,8 @@ security:
 expenses:
   generation:
     fixed-delay: PT1H
+
+incomes:
+  generation:
+    fixed-delay: PT1H
+    horizon-months: 3

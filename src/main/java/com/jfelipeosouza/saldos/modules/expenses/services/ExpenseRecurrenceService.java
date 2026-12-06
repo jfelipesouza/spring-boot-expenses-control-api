@@ -10,8 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.jfelipeosouza.saldos.errors.ConflictException;
 import com.jfelipeosouza.saldos.errors.ResourceNotFoundException;
 import com.jfelipeosouza.saldos.modules.expenses.enums.RecurrenceType;
-import com.jfelipeosouza.saldos.modules.expenses.in.CreateRecurrenceRequest;
-import com.jfelipeosouza.saldos.modules.expenses.in.UpdateRecurrenceRequest;
+import com.jfelipeosouza.saldos.modules.expenses.in.requests.CreateRecurrenceRequest;
+import com.jfelipeosouza.saldos.modules.expenses.in.requests.UpdateRecurrenceRequest;
 import com.jfelipeosouza.saldos.modules.expenses.models.ExpenseRecurrenceModel;
 import com.jfelipeosouza.saldos.modules.expenses.out.RecurrenceResponse;
 import com.jfelipeosouza.saldos.modules.expenses.repository.ExpenseRecurrenceRepository;
@@ -148,25 +148,30 @@ public class ExpenseRecurrenceService {
         if (intervalMonths == null || intervalMonths <= 0) {
             throw new IllegalArgumentException("intervalMonths must be greater than zero");
         }
-        if (type == RecurrenceType.UNTIL_DATE) {
-            if (endDate == null || occurrenceLimit != null || endDate.isBefore(startDate)) {
-                throw new IllegalArgumentException(
-                    "UNTIL_DATE requires endDate on or after startDate and no occurrenceLimit"
-                );
+
+        switch (type) {
+            case UNTIL_DATE -> {
+                if (endDate == null || occurrenceLimit != null || endDate.isBefore(startDate)) {
+                    throw new IllegalArgumentException(
+                        "UNTIL_DATE requires endDate on or after startDate and no occurrenceLimit"
+                    );
+                }
             }
-        } else if (type == RecurrenceType.OCCURRENCES) {
-            if (occurrenceLimit == null || occurrenceLimit <= 0 || endDate != null) {
-                throw new IllegalArgumentException(
-                    "OCCURRENCES requires a positive occurrenceLimit and no endDate"
-                );
+            case OCCURRENCES -> {
+                if (occurrenceLimit == null || occurrenceLimit <= 0 || endDate != null) {
+                    throw new IllegalArgumentException(
+                        "OCCURRENCES requires a positive occurrenceLimit and no endDate"
+                    );
+                }
             }
-        } else if (type == RecurrenceType.INFINITE) {
-            if (endDate != null || occurrenceLimit != null) {
-                throw new IllegalArgumentException("INFINITE does not accept endDate or occurrenceLimit");
+            case INFINITE -> {
+                if (endDate != null || occurrenceLimit != null) {
+                    throw new IllegalArgumentException("INFINITE does not accept endDate or occurrenceLimit");
+                }
             }
-        } else {
-            throw new IllegalArgumentException("A valid recurrenceType is required");
+            case null -> throw new IllegalArgumentException("A valid recurrenceType is required");
         }
+
         if (lastGeneratedDate != null && endDate != null && endDate.isBefore(lastGeneratedDate)) {
             throw new IllegalArgumentException("endDate cannot precede an already generated occurrence");
         }
@@ -212,9 +217,8 @@ public class ExpenseRecurrenceService {
             recurrence.getOccurrenceLimit(),
             Boolean.TRUE.equals(recurrence.getActive()),
             Boolean.TRUE.equals(recurrence.getFinished()),
-            recurrence.getLastGeneratedDueDate(),
-            recurrence.getCreatedAt(),
-            recurrence.getUpdatedAt()
+            recurrence.getLastGeneratedDueDate()
+ 
         );
     }
 }

@@ -6,4 +6,6 @@ services:
       - 'POSTGRES_PASSWORD=postgresql'
       - 'POSTGRES_USER=postgresql'
     ports:
-      - '5432'
+      - '5432:5432'
+
+

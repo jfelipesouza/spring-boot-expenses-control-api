@@ -1,14 +1,15 @@
-package com.jfelipeosouza.saldos.modules.expenses.in;
+package com.jfelipeosouza.saldos.modules.expenses.in.requests;
 
 import java.time.LocalDate;
 
 import com.jfelipeosouza.saldos.modules.expenses.enums.RecurrenceType;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
-import io.swagger.v3.oas.annotations.media.Schema;
 
 public record CreateRecurrenceRequest(
     @NotBlank @Size(max = 250) @Schema(example = "Rent") String name,

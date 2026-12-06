@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jfelipeosouza.saldos.dto.Response;
+import com.jfelipeosouza.saldos.modules.users.in.requests.CreateUserRequest;
 import com.jfelipeosouza.saldos.modules.users.out.UsersDTO;
 import com.jfelipeosouza.saldos.modules.users.services.UserService;
 

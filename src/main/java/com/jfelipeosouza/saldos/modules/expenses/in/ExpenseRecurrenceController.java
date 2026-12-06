@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jfelipeosouza.saldos.dto.Response;
+import com.jfelipeosouza.saldos.modules.expenses.in.requests.CreateRecurrenceRequest;
+import com.jfelipeosouza.saldos.modules.expenses.in.requests.UpdateRecurrenceRequest;
 import com.jfelipeosouza.saldos.modules.expenses.out.RecurrenceResponse;
 import com.jfelipeosouza.saldos.modules.expenses.services.ExpenseRecurrenceService;
 

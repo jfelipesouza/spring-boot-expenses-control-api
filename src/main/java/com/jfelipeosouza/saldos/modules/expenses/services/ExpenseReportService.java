@@ -49,40 +49,47 @@ public class ExpenseReportService {
         this.currentUserService = currentUserService;
     }
 
-    @Transactional(readOnly = true)
-    public ExpenseSummaryReport summary(LocalDate startDate, LocalDate endDate) {
-        List<ExpensesModel> expenses = expenses(startDate, endDate);
-        Totals totals = new Totals();
-        long paid = 0;
-        long pending = 0;
-        long overdue = 0;
-        long cancelled = 0;
-        for (ExpensesModel expense : expenses) {
-            ExpenseStatus status = effectiveStatus(expense);
-            if (status == ExpenseStatus.CANCELLED) {
-                cancelled++;
-                continue;
-            }
-            BigDecimal value = ExpenseValueValidator.parsePositive(expense.getValue());
-            totals.total = totals.total.add(value);
+   @Transactional(readOnly = true)
+public ExpenseSummaryReport summary(LocalDate startDate, LocalDate endDate) {
+    List<ExpensesModel> expenses = expenses(startDate, endDate);
+    Totals totals = new Totals();
+    long paid = 0;
+    long pending = 0;
+    long overdue = 0;
+    long cancelled = 0;
 
-            
-            if (status == ExpenseStatus.PAID) {
+    for (ExpensesModel expense : expenses) {
+        ExpenseStatus status = effectiveStatus(expense);
+
+        if (status == ExpenseStatus.CANCELLED) {
+            cancelled++;
+            continue;
+        }
+
+        BigDecimal value = ExpenseValueValidator.parsePositive(expense.getValue());
+        totals.total = totals.total.add(value);
+
+        switch (status) {
+            case PAID -> {
                 totals.paid = totals.paid.add(value);
                 paid++;
-            } else if (status == ExpenseStatus.OVERDUE) {
+            }
+            case OVERDUE -> {
                 totals.overdue = totals.overdue.add(value);
                 overdue++;
-            } else {
+            }
+            default -> {
                 totals.pending = totals.pending.add(value);
                 pending++;
             }
         }
-        return new ExpenseSummaryReport(
-            money(totals.total), money(totals.paid), money(totals.pending), money(totals.overdue),
-            expenses.size(), paid, pending, overdue, cancelled
-        );
     }
+
+    return new ExpenseSummaryReport(
+        money(totals.total), money(totals.paid), money(totals.pending), money(totals.overdue),
+        expenses.size(), paid, pending, overdue, cancelled
+    );
+}
 
     @Transactional(readOnly = true)
     public List<ExpensePeriodReport> daily(LocalDate startDate, LocalDate endDate) {
@@ -217,27 +224,33 @@ public class ExpenseReportService {
         java.util.function.Function<LocalDate, String> keyFunction
     ) {
         Map<String, Totals> groups = new TreeMap<>();
+
         for (ExpensesModel expense : expenses(startDate, endDate)) {
             ExpenseStatus status = effectiveStatus(expense);
+
             if (status == ExpenseStatus.CANCELLED) {
                 continue;
             }
+
             Totals totals = groups.computeIfAbsent(keyFunction.apply(expense.getDueDate()), ignored -> new Totals());
             BigDecimal value = ExpenseValueValidator.parsePositive(expense.getValue());
             totals.total = totals.total.add(value);
-            if (status == ExpenseStatus.PAID) {
-                totals.paid = totals.paid.add(value);
-            } else if (status == ExpenseStatus.OVERDUE) {
-                totals.overdue = totals.overdue.add(value);
-            } else {
-                totals.pending = totals.pending.add(value);
+
+            switch (status) {
+                case PAID -> totals.paid = totals.paid.add(value);
+                case OVERDUE -> totals.overdue = totals.overdue.add(value);
+                default -> totals.pending = totals.pending.add(value);
             }
         }
-        return groups.entrySet().stream()
-            .map(entry -> new ExpensePeriodReport(
-                entry.getKey(), money(entry.getValue().total), money(entry.getValue().paid),
-                money(entry.getValue().pending), money(entry.getValue().overdue)))
-            .toList();
+
+    return groups.entrySet().stream()
+        .map(entry -> new ExpensePeriodReport(
+            entry.getKey(),
+            money(entry.getValue().total),
+            money(entry.getValue().paid),
+            money(entry.getValue().pending),
+            money(entry.getValue().overdue)))
+        .toList();
     }
 
     private ExpenseStatus effectiveStatus(ExpensesModel expense) {

@@ -16,8 +16,8 @@ import com.jfelipeosouza.saldos.errors.ConflictException;
 import com.jfelipeosouza.saldos.errors.ResourceNotFoundException;
 import com.jfelipeosouza.saldos.modules.expenses.enums.ExpenseStatus;
 import com.jfelipeosouza.saldos.modules.expenses.enums.ExpenseType;
-import com.jfelipeosouza.saldos.modules.expenses.in.CreateExpenseRequest;
-import com.jfelipeosouza.saldos.modules.expenses.in.UpdateExpenseRequest;
+import com.jfelipeosouza.saldos.modules.expenses.in.requests.CreateExpenseRequest;
+import com.jfelipeosouza.saldos.modules.expenses.in.requests.UpdateExpenseRequest;
 import com.jfelipeosouza.saldos.modules.expenses.models.ExpensesModel;
 import com.jfelipeosouza.saldos.modules.expenses.out.ExpenseResponse;
 import com.jfelipeosouza.saldos.modules.expenses.out.PagedResponse;
@@ -191,9 +191,7 @@ public class ExpensesService {
             expense.getPayDate(),
             status,
             recurrenceId,
-            expense.getRecurrenceOccurrence(),
-            expense.getCreatedAt(),
-            expense.getUpdatedAt()
+            expense.getRecurrenceOccurrence()
         );
     }
 

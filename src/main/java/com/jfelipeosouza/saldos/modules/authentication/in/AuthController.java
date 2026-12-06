@@ -13,10 +13,12 @@ import com.jfelipeosouza.saldos.modules.authentication.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/auth")
+@Tag(name = "Authenticate")
 public class AuthController {
 
     private final AuthService authService;
@@ -26,7 +28,7 @@ public class AuthController {
     }
 
     @PostMapping("/token")
-    @Operation(summary = "Cria um token de acesso para o usuário autenticado", description = "Autentica o usuário com email e senha, retornando um token JWT válido por 15 minutos.")
+    @Operation(summary = "Cria um token de acesso para o usuário autenticado", description = "Autentica o usuário com email e senha, retornando um token JWT válido por 1 hora.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Bearer access token"),
         @ApiResponse(responseCode = "400", description = "Invalid request"),

@@ -4,6 +4,9 @@ import java.time.LocalDate;
 
 public record UserProfileDTO(
     String name,
+    String occupation,
+    String gender,
+    String currency,
     LocalDate birthday
 ) {
 }
