@@ -5,7 +5,18 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:postgresql}
   jpa:
     show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
 
 security:
   jwt:
     secret: ${SALDOS_JWT_SECRET:431528390256df43c267869d71088763e67ee95d22519051ae8fd0a95dcc38dc}
+
+logging:
+  level:
+    root: INFO
+    com:
+      jfelipeosouza:
+        saldos:  DEBUG

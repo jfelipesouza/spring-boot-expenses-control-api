@@ -3,9 +3,17 @@ spring:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
   jpa:
     show-sql: false
 
 security:
   jwt:
     secret: ${SALDOS_JWT_SECRET}
+logging:
+  level:
+    root: INFO
+
