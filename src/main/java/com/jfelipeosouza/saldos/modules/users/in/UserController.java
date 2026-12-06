@@ -31,7 +31,7 @@ public class UserController {
     }
 
     @PostMapping
-    @Operation(summary = "Register a user")
+    @Operation(summary = "Registra usuario na plataforma")
     public ResponseEntity<Response<String>> createUser(
         @Valid @RequestBody CreateUserRequest request
     ) {
@@ -44,7 +44,7 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    @Operation(summary = "Get the authenticated user's profile")
+    @Operation(summary = "Busca informações do usuário autenticado")
     @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<Response<UsersDTO>> getCurrentUser() {
         UsersDTO user = userService.getCurrentUser();
@@ -53,7 +53,7 @@ public class UserController {
     }
 
     @DeleteMapping("/me")
-    @Operation(summary = "Delete the authenticated user's account and anonymize its expense history")
+    @Operation(summary = "Deleta a conta do usuário autenticado e anonimiza seu histórico de despesas")
     @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<Response<Void>> deleteCurrentUser() {
         userService.deleteCurrentUser();

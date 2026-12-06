@@ -33,7 +33,7 @@ public class UserProfileController {
     }
 
     @PostMapping
-    @Operation(summary = "Create the authenticated user's profile")
+    @Operation(summary = "Cria um novo perfil para o usuário autenticado")
     public ResponseEntity<Response<UserProfileDTO>> createProfile(
         @Valid @RequestBody CreateProfileRequest request
     ) {
@@ -43,14 +43,14 @@ public class UserProfileController {
     }
 
     @GetMapping
-    @Operation(summary = "Get the authenticated user's profile")
+    @Operation(summary = "Obtem as informações do perfil do usuário autenticado")
     public ResponseEntity<Response<UserProfileDTO>> getProfile() {
         UserProfileDTO profile = userProfileService.getCurrentProfile();
         return ResponseEntity.ok(new Response<>("200", "Success", profile));
     }
 
     @PatchMapping
-    @Operation(summary = "Partially update the authenticated user's profile")
+    @Operation(summary = "Atualiza parcialmente o perfil do usuário autenticado")
     public ResponseEntity<Response<UserProfileDTO>> updateProfile(
         @Valid @RequestBody UpdateProfileRequest request
     ) {
@@ -59,7 +59,7 @@ public class UserProfileController {
     }
 
     @DeleteMapping
-    @Operation(summary = "Delete the authenticated user's profile")
+    @Operation(summary = "Deleta o perfil do usuário autenticado")
     public ResponseEntity<Response<Void>> deleteProfile() {
         userProfileService.deleteCurrentProfile();
         return ResponseEntity.ok(new Response<>("200", "Profile deleted successfully", null));
