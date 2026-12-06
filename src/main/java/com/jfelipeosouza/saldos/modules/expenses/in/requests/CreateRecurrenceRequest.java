@@ -12,11 +12,11 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public record CreateRecurrenceRequest(
-    @NotBlank @Size(max = 250) @Schema(example = "Rent") String name,
-    @Size(max = 500) @Schema(example = "Monthly rent") String description,
+    @NotBlank @Size(max = 250) @Schema(example = "Aluguel") String name,
+    @Size(max = 500) @Schema(example = "Aluguel mensal") String description,
     @NotBlank @Size(max = 30)
     @Pattern(regexp = "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$")
-    @Schema(description = "Positive decimal string using a dot and up to two decimals", example = "1250.50")
+    @Schema(description = "Valor decimal positivo, com ponto como separador e até duas casas decimais", example = "1250.50")
     String value,
     @NotNull @Schema(example = "2026-01-31") LocalDate startDate,
     @NotNull @Schema(example = "UNTIL_DATE") RecurrenceType recurrenceType,

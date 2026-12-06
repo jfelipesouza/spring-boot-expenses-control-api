@@ -10,9 +10,9 @@ import jakarta.validation.constraints.Size;
 
 public record UpdateIncomeRecordRequest(
     @NotNull UUID sourceId,
-    @NotNull @Schema(description = "Any date in the competency month; it is normalized to day 1",
+    @NotNull @Schema(description = "Qualquer data do mês de competência; será ajustada para o primeiro dia",
         example = "2026-12-01") LocalDate referenceMonth,
-    @NotBlank @Size(max = 30) @Schema(description = "Non-negative decimal, dot separator, no currency symbol",
+    @NotBlank @Size(max = 30) @Schema(description = "Valor decimal não negativo, com ponto como separador e sem símbolo de moeda",
         example = "3614.00") String value,
     boolean received,
     LocalDate receivedAt

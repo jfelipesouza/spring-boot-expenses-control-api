@@ -22,7 +22,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/users/me/profile")
-@Tag(name = "User profile")
+@Tag(name = "Perfil do usuário")
 @SecurityRequirement(name = "bearerAuth")
 public class UserProfileController {
 
@@ -43,7 +43,7 @@ public class UserProfileController {
     }
 
     @GetMapping
-    @Operation(summary = "Obtem as informações do perfil do usuário autenticado")
+    @Operation(summary = "Obtém as informações do perfil do usuário autenticado")
     public ResponseEntity<Response<UserProfileDTO>> getProfile() {
         UserProfileDTO profile = userProfileService.getCurrentProfile();
         return ResponseEntity.ok(new Response<>("200", "Success", profile));

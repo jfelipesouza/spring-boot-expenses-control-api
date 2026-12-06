@@ -38,13 +38,13 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/incomes")
-@Tag(name = "Incomes")
+@Tag(name = "Receitas")
 @SecurityRequirement(name = "bearerAuth")
 @ApiResponses({
-    @ApiResponse(responseCode = "400", description = "Invalid request or report period"),
-    @ApiResponse(responseCode = "401", description = "Missing or invalid Bearer token"),
-    @ApiResponse(responseCode = "404", description = "Income resource not found for the authenticated user"),
-    @ApiResponse(responseCode = "409", description = "Business rule or data conflict")
+    @ApiResponse(responseCode = "400", description = "Requisição ou período do relatório inválido"),
+    @ApiResponse(responseCode = "401", description = "Token Bearer ausente ou inválido"),
+    @ApiResponse(responseCode = "404", description = "Recurso de receita não encontrado para o usuário autenticado"),
+    @ApiResponse(responseCode = "409", description = "Conflito de regra de negócio ou de dados")
 })
 public class IncomesController {
 
@@ -57,7 +57,7 @@ public class IncomesController {
     }
 
     @PostMapping("/sources")
-    @Operation(summary = "Create an income source")
+    @Operation(summary = "Cria uma fonte de receita")
     public ResponseEntity<Response<IncomeSourceDTO>> createSource(
         @Valid @RequestBody CreateIncomeSourceRequest request
     ) {
@@ -66,19 +66,19 @@ public class IncomesController {
     }
 
     @GetMapping("/sources")
-    @Operation(summary = "List the authenticated user's income sources")
+    @Operation(summary = "Lista as fontes de receita do usuário autenticado")
     public ResponseEntity<Response<List<IncomeSourceDTO>>> listSources() {
         return ResponseEntity.ok(new Response<>("200", "Success", incomeService.listSources()));
     }
 
     @GetMapping("/sources/{id}")
-    @Operation(summary = "Get an income source owned by the authenticated user")
+    @Operation(summary = "Obtém uma fonte de receita do usuário autenticado")
     public ResponseEntity<Response<IncomeSourceDTO>> getSource(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Success", incomeService.getSource(id)));
     }
 
     @PutMapping("/sources/{id}")
-    @Operation(summary = "Update an income source")
+    @Operation(summary = "Atualiza uma fonte de receita")
     public ResponseEntity<Response<IncomeSourceDTO>> updateSource(
         @PathVariable UUID id,
         @Valid @RequestBody UpdateIncomeSourceRequest request
@@ -88,21 +88,21 @@ public class IncomesController {
     }
 
     @PatchMapping("/sources/{id}/activate")
-    @Operation(summary = "Activate an income source")
+    @Operation(summary = "Ativa uma fonte de receita")
     public ResponseEntity<Response<IncomeSourceDTO>> activateSource(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Income source activated",
             incomeService.setSourceActive(id, true)));
     }
 
     @PatchMapping("/sources/{id}/deactivate")
-    @Operation(summary = "Deactivate an income source without removing its history")
+    @Operation(summary = "Desativa uma fonte de receita sem remover seu histórico")
     public ResponseEntity<Response<IncomeSourceDTO>> deactivateSource(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Income source deactivated",
             incomeService.setSourceActive(id, false)));
     }
 
     @DeleteMapping("/sources/{id}")
-    @Operation(summary = "Delete an income source or deactivate it when it has historical records")
+    @Operation(summary = "Exclui uma fonte de receita ou a desativa quando há registros históricos")
     public ResponseEntity<Response<IncomeSourceDTO>> deleteSource(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Income source deleted or deactivated",
             incomeService.deleteSource(id)));
@@ -110,9 +110,9 @@ public class IncomesController {
 
     @PostMapping("/records")
     @Operation(
-        summary = "Create an income record",
-        description = "The reference date is normalized to the first day of its month. "
-            + "Values use a dot decimal separator and no currency symbol."
+        summary = "Cria um registro de receita",
+        description = "A data de referência é ajustada para o primeiro dia do mês. "
+            + "Os valores devem usar ponto como separador decimal e não devem incluir símbolo de moeda."
     )
     public ResponseEntity<Response<IncomeRecordDTO>> createRecord(
         @Valid @RequestBody CreateIncomeRecordRequest request
@@ -122,10 +122,10 @@ public class IncomesController {
     }
 
     @GetMapping("/records")
-    @Operation(summary = "List income records with optional source, month and received filters")
+    @Operation(summary = "Lista registros de receita com filtros opcionais de fonte, mês e recebimento")
     public ResponseEntity<Response<List<IncomeRecordDTO>>> listRecords(
         @RequestParam(required = false) UUID sourceId,
-        @RequestParam(required = false) @Parameter(description = "Month competency; any day is normalized")
+        @RequestParam(required = false) @Parameter(description = "Mês de competência; qualquer dia informado será ajustado")
         LocalDate startMonth,
         @RequestParam(required = false) LocalDate endMonth,
         @RequestParam(required = false) Boolean received
@@ -135,13 +135,13 @@ public class IncomesController {
     }
 
     @GetMapping("/records/{id}")
-    @Operation(summary = "Get an income record owned by the authenticated user")
+    @Operation(summary = "Obtém um registro de receita do usuário autenticado")
     public ResponseEntity<Response<IncomeRecordDTO>> getRecord(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Success", incomeService.getRecord(id)));
     }
 
     @PutMapping("/records/{id}")
-    @Operation(summary = "Update an income record for its competency")
+    @Operation(summary = "Atualiza um registro de receita para sua competência")
     public ResponseEntity<Response<IncomeRecordDTO>> updateRecord(
         @PathVariable UUID id,
         @Valid @RequestBody UpdateIncomeRecordRequest request
@@ -151,27 +151,27 @@ public class IncomesController {
     }
 
     @PatchMapping("/records/{id}/received")
-    @Operation(summary = "Mark an income record as received today")
+    @Operation(summary = "Marca um registro de receita como recebido na data de hoje")
     public ResponseEntity<Response<IncomeRecordDTO>> markReceived(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Income record marked as received",
             incomeService.markReceived(id)));
     }
 
     @DeleteMapping("/records/{id}")
-    @Operation(summary = "Delete an income record; received history is retained")
+    @Operation(summary = "Exclui um registro de receita; o histórico de recebimentos é preservado")
     public ResponseEntity<Response<Void>> deleteRecord(@PathVariable UUID id) {
         incomeService.deleteRecord(id);
         return ResponseEntity.ok(new Response<>("200", "Income record deleted", null));
     }
 
     @GetMapping("/sources/{id}/history")
-    @Operation(summary = "Get the monthly history for an income source")
+    @Operation(summary = "Obtém o histórico mensal de uma fonte de receita")
     public ResponseEntity<Response<List<IncomeRecordDTO>>> sourceHistory(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Success", incomeService.sourceHistory(id)));
     }
 
     @GetMapping("/summary")
-    @Operation(summary = "Summarize income for a month; defaults to the current month")
+    @Operation(summary = "Resume as receitas de um mês; por padrão, considera o mês atual")
     public ResponseEntity<Response<IncomeSummaryDTO>> summary(
         @RequestParam(required = false) LocalDate referenceMonth
     ) {
@@ -179,7 +179,7 @@ public class IncomesController {
     }
 
     @GetMapping("/monthly")
-    @Operation(summary = "Summarize income for each month in a range")
+    @Operation(summary = "Resume as receitas de cada mês em um período")
     public ResponseEntity<Response<List<IncomeSummaryDTO>>> monthly(
         @RequestParam LocalDate startMonth,
         @RequestParam LocalDate endMonth
@@ -189,7 +189,7 @@ public class IncomesController {
     }
 
     @GetMapping("/yearly")
-    @Operation(summary = "Summarize income for a calendar year")
+    @Operation(summary = "Resume as receitas de um ano civil")
     public ResponseEntity<Response<IncomeSummaryDTO>> yearly(@RequestParam int year) {
         return ResponseEntity.ok(new Response<>("200", "Success", reportService.yearly(year)));
     }

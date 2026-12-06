@@ -21,7 +21,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/users")
-@Tag(name = "Users")
+@Tag(name = "Usuários")
 public class UserController {
 
     private final UserService userService;
@@ -31,7 +31,7 @@ public class UserController {
     }
 
     @PostMapping
-    @Operation(summary = "Registra usuario na plataforma")
+    @Operation(summary = "Registra um usuário na plataforma")
     public ResponseEntity<Response<String>> createUser(
         @Valid @RequestBody CreateUserRequest request
     ) {
@@ -44,7 +44,7 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    @Operation(summary = "Busca informações do usuário autenticado")
+    @Operation(summary = "Busca as informações do usuário autenticado")
     @SecurityRequirement(name = "bearerAuth")
     public ResponseEntity<Response<UsersDTO>> getCurrentUser() {
         UsersDTO user = userService.getCurrentUser();

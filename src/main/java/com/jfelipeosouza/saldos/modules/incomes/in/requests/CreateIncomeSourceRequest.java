@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record CreateIncomeSourceRequest(
-    @NotBlank @Size(max = 150) @Schema(example = "Monthly salary") String name,
+    @NotBlank @Size(max = 150) @Schema(example = "Salário mensal") String name,
     @NotNull IncomeType type,
     boolean variable
 ) {

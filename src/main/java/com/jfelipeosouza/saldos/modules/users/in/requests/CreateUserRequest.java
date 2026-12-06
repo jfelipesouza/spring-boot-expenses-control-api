@@ -13,7 +13,7 @@ public record CreateUserRequest(
 
     @NotBlank
     @Size(min = 8, max = 72)
-    @Schema(example = "your-password")
+    @Schema(example = "senha-segura")
     String password
 )  {
   

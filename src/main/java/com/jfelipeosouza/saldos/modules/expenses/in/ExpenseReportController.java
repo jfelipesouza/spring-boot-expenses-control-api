@@ -26,11 +26,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/expenses/reports")
-@Tag(name = "Expense reports")
+@Tag(name = "Relatórios de despesas")
 @SecurityRequirement(name = "bearerAuth")
 @ApiResponses({
-    @ApiResponse(responseCode = "400", description = "Invalid report dates"),
-    @ApiResponse(responseCode = "401", description = "Missing or invalid Bearer token")
+    @ApiResponse(responseCode = "400", description = "Datas do relatório inválidas"),
+    @ApiResponse(responseCode = "401", description = "Token Bearer ausente ou inválido")
 })
 public class ExpenseReportController {
 
@@ -42,18 +42,18 @@ public class ExpenseReportController {
 
     @GetMapping("/summary")
     @Operation(
-        summary = "Summarize expenses by due date and current payment status",
-        description = "Cancelled items are excluded from monetary totals; overdue status is derived from dueDate."
+        summary = "Resume as despesas por vencimento e situação atual do pagamento",
+        description = "Itens cancelados não são incluídos nos totais monetários; a situação de atraso é determinada pela data de vencimento."
     )
     public ResponseEntity<Response<ExpenseSummaryReport>> summary(
-        @RequestParam @Parameter(description = "Inclusive start date based on dueDate") LocalDate startDate,
-        @RequestParam @Parameter(description = "Inclusive end date based on dueDate") LocalDate endDate
+        @RequestParam @Parameter(description = "Data inicial inclusiva, baseada na data de vencimento") LocalDate startDate,
+        @RequestParam @Parameter(description = "Data final inclusiva, baseada na data de vencimento") LocalDate endDate
     ) {
         return ResponseEntity.ok(new Response<>("200", "Success", reportService.summary(startDate, endDate)));
     }
 
     @GetMapping("/daily")
-    @Operation(summary = "Group expenses by due date")
+    @Operation(summary = "Agrupa despesas por data de vencimento")
     public ResponseEntity<Response<List<ExpensePeriodReport>>> daily(
         @RequestParam LocalDate startDate,
         @RequestParam LocalDate endDate
@@ -62,7 +62,7 @@ public class ExpenseReportController {
     }
 
     @GetMapping("/monthly")
-    @Operation(summary = "Group expenses by due month")
+    @Operation(summary = "Agrupa despesas por mês de vencimento")
     public ResponseEntity<Response<List<ExpensePeriodReport>>> monthly(
         @RequestParam LocalDate startDate,
         @RequestParam LocalDate endDate
@@ -71,7 +71,7 @@ public class ExpenseReportController {
     }
 
     @GetMapping("/yearly")
-    @Operation(summary = "Group expenses by due year")
+    @Operation(summary = "Agrupa despesas por ano de vencimento")
     public ResponseEntity<Response<List<ExpensePeriodReport>>> yearly(
         @RequestParam LocalDate startDate,
         @RequestParam LocalDate endDate
@@ -80,7 +80,7 @@ public class ExpenseReportController {
     }
 
     @GetMapping("/status")
-    @Operation(summary = "Distribute expenses by current status")
+    @Operation(summary = "Distribui despesas por situação atual")
     public ResponseEntity<Response<List<ExpenseStatusReport>>> status(
         @RequestParam LocalDate startDate,
         @RequestParam LocalDate endDate
@@ -89,7 +89,7 @@ public class ExpenseReportController {
     }
 
     @GetMapping("/recurring")
-    @Operation(summary = "Forecast active recurring expenses for a due-date period")
+    @Operation(summary = "Projeta despesas recorrentes ativas para um período de vencimentos")
     public ResponseEntity<Response<RecurringExpenseReport>> recurring(
         @RequestParam LocalDate startDate,
         @RequestParam LocalDate endDate,

@@ -30,13 +30,13 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/expenses/recurrences")
-@Tag(name = "Expense recurrences")
+@Tag(name = "Recorrências de despesas")
 @SecurityRequirement(name = "bearerAuth")
 @ApiResponses({
-    @ApiResponse(responseCode = "400", description = "Invalid recurrence configuration"),
-    @ApiResponse(responseCode = "401", description = "Missing or invalid Bearer token"),
-    @ApiResponse(responseCode = "404", description = "Recurrence not found for the authenticated user"),
-    @ApiResponse(responseCode = "409", description = "Recurrence state conflict")
+    @ApiResponse(responseCode = "400", description = "Configuração de recorrência inválida"),
+    @ApiResponse(responseCode = "401", description = "Token Bearer ausente ou inválido"),
+    @ApiResponse(responseCode = "404", description = "Recorrência não encontrada para o usuário autenticado"),
+    @ApiResponse(responseCode = "409", description = "Conflito no estado da recorrência")
 })
 public class ExpenseRecurrenceController {
 
@@ -47,7 +47,7 @@ public class ExpenseRecurrenceController {
     }
 
     @PostMapping
-    @Operation(summary = "Create a recurring expense")
+    @Operation(summary = "Cria uma despesa recorrente")
     public ResponseEntity<Response<RecurrenceResponse>> create(
         @Valid @RequestBody CreateRecurrenceRequest request
     ) {
@@ -56,19 +56,19 @@ public class ExpenseRecurrenceController {
     }
 
     @GetMapping
-    @Operation(summary = "List the authenticated user's recurrences")
+    @Operation(summary = "Lista as recorrências do usuário autenticado")
     public ResponseEntity<Response<List<RecurrenceResponse>>> list() {
         return ResponseEntity.ok(new Response<>("200", "Success", recurrenceService.list()));
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get a recurrence owned by the authenticated user")
+    @Operation(summary = "Obtém uma recorrência do usuário autenticado")
     public ResponseEntity<Response<RecurrenceResponse>> get(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Success", recurrenceService.get(id)));
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update future recurrence settings")
+    @Operation(summary = "Atualiza as configurações futuras da recorrência")
     public ResponseEntity<Response<RecurrenceResponse>> update(
         @PathVariable UUID id,
         @Valid @RequestBody UpdateRecurrenceRequest request
@@ -77,25 +77,25 @@ public class ExpenseRecurrenceController {
     }
 
     @PatchMapping("/{id}/finish")
-    @Operation(summary = "Finish a recurrence without deleting generated expenses")
+    @Operation(summary = "Finaliza a recorrência sem excluir as despesas geradas")
     public ResponseEntity<Response<RecurrenceResponse>> finish(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Recurrence finished", recurrenceService.finish(id)));
     }
 
     @PatchMapping("/{id}/pause")
-    @Operation(summary = "Pause a recurrence")
+    @Operation(summary = "Pausa uma recorrência")
     public ResponseEntity<Response<RecurrenceResponse>> pause(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Recurrence paused", recurrenceService.pause(id)));
     }
 
     @PatchMapping("/{id}/resume")
-    @Operation(summary = "Resume a paused recurrence")
+    @Operation(summary = "Retoma uma recorrência pausada")
     public ResponseEntity<Response<RecurrenceResponse>> resume(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Recurrence resumed", recurrenceService.resume(id)));
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Close a recurrence and preserve generated expenses")
+    @Operation(summary = "Encerra a recorrência e preserva as despesas geradas")
     public ResponseEntity<Response<RecurrenceResponse>> delete(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Recurrence finished", recurrenceService.delete(id)));
     }

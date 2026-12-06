@@ -36,13 +36,13 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/expenses")
-@Tag(name = "Expenses")
+@Tag(name = "Despesas")
 @SecurityRequirement(name = "bearerAuth")
 @ApiResponses({
-    @ApiResponse(responseCode = "400", description = "Invalid request or filters"),
-    @ApiResponse(responseCode = "401", description = "Missing or invalid Bearer token"),
-    @ApiResponse(responseCode = "404", description = "Expense not found for the authenticated user"),
-    @ApiResponse(responseCode = "409", description = "Business rule or data conflict")
+    @ApiResponse(responseCode = "400", description = "Requisição ou filtros inválidos"),
+    @ApiResponse(responseCode = "401", description = "Token Bearer ausente ou inválido"),
+    @ApiResponse(responseCode = "404", description = "Despesa não encontrada para o usuário autenticado"),
+    @ApiResponse(responseCode = "409", description = "Conflito de regra de negócio ou de dados")
 })
 public class ExpensesController {
 
@@ -53,7 +53,7 @@ public class ExpensesController {
     }
 
     @PostMapping
-    @Operation(summary = "Create a standalone expense")
+    @Operation(summary = "Cria uma nova despesa para o usuário autenticado")
     public ResponseEntity<Response<ExpenseResponse>> createExpense(
         @Valid @RequestBody CreateExpenseRequest request
     ) {
@@ -63,13 +63,13 @@ public class ExpensesController {
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get an expense owned by the authenticated user")
+    @Operation(summary = "Obtém os detalhes de uma despesa do usuário autenticado")
     public ResponseEntity<Response<ExpenseResponse>> getExpense(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Success", expensesService.getExpense(id)));
     }
 
     @GetMapping
-    @Operation(summary = "List expenses with filters and pagination")
+    @Operation(summary = "Lista despesas com filtros e paginação")
     public ResponseEntity<Response<PagedResponse<ExpenseResponse>>> searchExpenses(
         @RequestParam(required = false) ExpenseStatus status,
         @RequestParam(required = false) LocalDate startDate,
@@ -94,7 +94,7 @@ public class ExpensesController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update an unpaid expense")
+    @Operation(summary = "Atualiza uma despesa do usuário autenticado")
     public ResponseEntity<Response<ExpenseResponse>> updateExpense(
         @PathVariable UUID id,
         @Valid @RequestBody UpdateExpenseRequest request
@@ -103,7 +103,7 @@ public class ExpensesController {
     }
 
     @PatchMapping("/{id}/pay")
-    @Operation(summary = "Register an expense payment")
+    @Operation(summary = "Registra o pagamento de uma despesa do usuário autenticado")
     public ResponseEntity<Response<ExpenseResponse>> payExpense(
         @PathVariable UUID id,
         @Valid @RequestBody PayExpenseRequest request
@@ -112,19 +112,19 @@ public class ExpensesController {
     }
 
     @PatchMapping("/{id}/cancel")
-    @Operation(summary = "Cancel an expense without deleting its history")
+    @Operation(summary = "Cancela uma despesa do usuário autenticado")
     public ResponseEntity<Response<ExpenseResponse>> cancelExpense(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Expense cancelled", expensesService.cancelExpense(id)));
     }
 
     @PatchMapping("/{id}/reactivate")
-    @Operation(summary = "Reactivate a cancelled expense")
+    @Operation(summary = "Reativa uma despesa cancelada")
     public ResponseEntity<Response<ExpenseResponse>> reactivateExpense(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Expense reactivated", expensesService.reactivateExpense(id)));
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Cancel an expense and preserve its history")
+    @Operation(summary = "Cancela uma despesa e preserva seu histórico")
     public ResponseEntity<Response<ExpenseResponse>> deleteExpense(@PathVariable UUID id) {
         return ResponseEntity.ok(new Response<>("200", "Expense cancelled", expensesService.cancelExpense(id)));
     }

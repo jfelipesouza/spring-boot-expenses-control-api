@@ -9,11 +9,11 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record CreateExpenseRequest(
-    @NotBlank @Size(max = 250) @Schema(example = "Rent") String name,
-    @NotBlank @Size(max = 250) @Schema(example = "December rent") String description,
+    @NotBlank @Size(max = 250) @Schema(example = "Aluguel") String name,
+    @NotBlank @Size(max = 250) @Schema(example = "Aluguel de dezembro") String description,
     @NotBlank @Size(max = 30)
     @Pattern(regexp = "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$")
-    @Schema(description = "Positive decimal string using a dot and up to two decimals", example = "1250.50")
+    @Schema(description = "Valor decimal positivo, com ponto como separador e até duas casas decimais", example = "1250.50")
     String value,
     @NotNull @Schema(example = "2026-12-31") LocalDate dueDate
 ) {
